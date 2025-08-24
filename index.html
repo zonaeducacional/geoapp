@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regiões do Brasil - App Interativo</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-100 antialiased text-gray-900">
+
+    <!-- Cabeçalho e Navegação -->
+    <header class="bg-gradient-to-r from-blue-600 to-blue-800 shadow-lg p-4">
+        <nav class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+            <h1 class="text-3xl font-bold text-white mb-4 md:mb-0">Regiões do Brasil</h1>
+            <ul class="flex flex-wrap justify-center gap-4">
+                <li>
+                    <button id="home-btn" class="px-4 py-2 rounded-md text-lg transition duration-300 text-blue-100 hover:bg-blue-700 hover:text-white">
+                        Início
+                    </button>
+                </li>
+                <li>
+                    <button id="regions-btn" class="px-4 py-2 rounded-md text-lg transition duration-300 text-blue-100 hover:bg-blue-700 hover:text-white">
+                        Regiões
+                    </button>
+                </li>
+                <li>
+                    <button id="maps-btn" class="px-4 py-2 rounded-md text-lg transition duration-300 text-blue-100 hover:bg-blue-700 hover:text-white">
+                        Mapas
+                    </button>
+                </li>
+                <li>
+                    <button id="gallery-btn" class="px-4 py-2 rounded-md text-lg transition duration-300 text-blue-100 hover:bg-blue-700 hover:text-white">
+                        Galeria
+                    </button>
+                </li>
+                <li>
+                    <button id="games-btn" class="px-4 py-2 rounded-md text-lg transition duration-300 text-blue-100 hover:bg-blue-700 hover:text-white">
+                        Jogos
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main id="app-content" class="container mx-auto p-4">
+        <!-- O conteúdo será carregado aqui pelo JavaScript -->
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-gray-800 text-white text-center p-4 mt-8">
+        <p>&copy; 2025 Regiões do Brasil. Todos os direitos reservados.</p>
+    </footer>
+
+    <script>
+        // Dados detalhados para as regiões do Brasil
+        const regionsData = [
+            {
+                id: 'norte',
+                name: 'Região Norte',
+                description: 'A maior região do Brasil em extensão territorial, conhecida pela Floresta Amazônica e sua rica biodiversidade.',
+                states: ['Acre', 'Amapá', 'Amazonas', 'Pará', 'Rondônia', 'Roraima', 'Tocantins'],
+                image: 'https://placehold.co/600x400/FFD700/000000?text=Região+Norte', // Imagem de placeholder
+                mapImage: 'https://placehold.co/800x600/FFD700/000000?text=Mapa+Norte',
+                galleryImages: [
+                    'https://placehold.co/600x400/FFD700/000000?text=Norte+1',
+                    'https://placehold.co/600x400/FFD700/000000?text=Norte+2',
+                    'https://placehold.co/600x400/FFD700/000000?text=Norte+3',
+                ],
+                details: {
+                    overview: 'A Região Norte é caracterizada por sua vasta área de floresta tropical, rios caudalosos como o Amazonas, e uma cultura indígena muito presente. O clima é equatorial, quente e húmido. A economia é baseada na extração de recursos naturais, como madeira e minérios, e na agricultura. Cidades como Manaus e Belém são importantes centros urbanos.',
+                    history: 'A história da Região Norte está intrinsecamente ligada à Amazónia. Desde a chegada dos europeus, a busca por especiarias e, mais tarde, o ciclo da borracha no século XIX, moldaram o seu desenvolvimento. A forte presença indígena é um pilar da sua identidade histórica.',
+                    politics: 'Os desafios políticos da região incluem a proteção ambiental da Amazónia, a demarcação de terras indígenas e a integração de áreas remotas. Questões de desenvolvimento sustentável e combate ao desmatamento são pautas constantes.',
+                    economy: 'A economia do Norte é predominantemente extrativista (mineração de ferro, bauxita, ouro; extração de madeira e borracha). A Zona Franca de Manaus é um polo industrial importante. A agropecuária e a pesca também contribuem significativamente.',
+                    culture: 'A cultura nortista é rica e diversa, com forte influência indígena e ribeirinha. Destacam-se o Festival de Parintins (Boi-Bumbá), o Círio de Nazaré em Belém, e uma culinária exótica com base em peixes (tucunaré, pirarucu), açaí, cupuaçu e jambu.',
+                    climate: 'O clima predominante é o Equatorial Húmido, caracterizado por altas temperaturas e elevada humidade durante todo o ano, com chuvas abundantes e bem distribuídas.',
+                    development: 'A região enfrenta desafios em infraestrutura e acesso a serviços básicos em algumas áreas, resultando em IDH (Índice de Desenvolvimento Humano) mais baixo em comparação com outras regiões. No entanto, há esforços para promover o desenvolvimento sustentável e melhorar a qualidade de vida.',
+                },
+                quiz: [
+                    {
+                        question: 'Qual é o bioma predominante na Região Norte?',
+                        options: ['Cerrado', 'Mata Atlântica', 'Floresta Amazónica', 'Pantanal'],
+                        answer: 'Floresta Amazónica',
+                    },
+                    {
+                        question: 'Qual cidade do Norte é famosa pela Zona Franca?',
+                        options: ['Belém', 'Manaus', 'Porto Velho', 'Macapá'],
+                        answer: 'Manaus',
+                    },
+                    {
+                        question: 'Qual é o principal rio da Região Norte?',
+                        options: ['Rio Paraná', 'Rio São Francisco', 'Rio Amazonas', 'Rio Tocantins'],
+                        answer: 'Rio Amazonas',
+                    },
+                    {
+                        question: 'Qual festa popular é tradicionalmente celebrada em Parintins, no Amazonas?',
+                        options: ['Carnaval', 'Círio de Nazaré', 'Festival de Parintins (Boi-Bumbá)', 'Festa Junina'],
+                        answer: 'Festival de Parintins (Boi-Bumbá)',
+                    },
+                    {
+                        question: 'Qual recurso natural é amplamente extraído na Região Norte?',
+                        options: ['Café', 'Soja', 'Minério de Ferro', 'Cana-de-açúcar'],
+                        answer: 'Minério de Ferro',
+                    },
+                    {
+                        question: 'Qual estado do Norte não faz fronteira com outro país?',
+                        options: ['Acre', 'Amapá', 'Tocantins', 'Roraima'],
+                        answer: 'Tocantins',
+                    },
+                    {
+                        question: 'Qual é o clima predominante na maior parte da Região Norte?',
+                        options: ['Semiárido', 'Subtropical', 'Tropical de Altitude', 'Equatorial Húmido'],
+                        answer: 'Equatorial Húmido',
+                    },
+                    {
+                        question: 'Qual a capital do estado do Pará?',
+                        options: ['Manaus', 'Porto Velho', 'Belém', 'Macapá'],
+                        answer: 'Belém',
+                    },
+                    {
+                        question: 'Qual é um dos principais desafios políticos da Região Norte?',
+                        options: ['Desemprego urbano', 'Proteção ambiental da Amazónia', 'Crise hídrica', 'Tráfico de drogas'],
+                        answer: 'Proteção ambiental da Amazónia',
+                    },
+                    {
+                        question: 'Qual fruta típica da Amazónia é muito consumida na Região Norte?',
+                        options: ['Manga', 'Açaí', 'Caju', 'Goiaba'],
+                        answer: 'Açaí',
+                    },
+                ],
+            },
+            {
+                id: 'nordeste',
+                name: 'Região Nordeste',
+                description: 'Famosa por suas belas praias, rica cultura e o clima semiárido em parte de seu território.',
+                states: ['Alagoas', 'Bahia', 'Ceará', 'Maranhão', 'Paraíba', 'Pernambuco', 'Piauí', 'Rio Grande do Norte', 'Sergipe'],
+                image: 'https://placehold.co/600x400/87CEEB/000000?text=Região+Nordeste', // Imagem de placeholder
+                mapImage: 'https://placehold.co/800x600/87CEEB/000000?text=Mapa+Nordeste',
+                galleryImages: [
+                    'https://placehold.co/600x400/87CEEB/000000?text=Nordeste+1',
+                    'https://placehold.co/600x400/87CEEB/000000?text=Nordeste+2',
+                    'https://placehold.co/600x400/87CEEB/000000?text=Nordeste+3',
+                ],
+                details: {
+                    overview: 'O Nordeste possui uma diversidade de paisagens, desde o litoral paradisíaco até o sertão semiárido. A cultura é vibrante, com festas como o Carnaval e o São João, e uma culinária diversificada. A economia se destaca no turismo, agricultura (cana-de-açúcar, frutas) e indústria. Salvador, Recife e Fortaleza são grandes cidades da região.',
+                    history: 'Berço da colonização portuguesa no Brasil, o Nordeste foi palco do ciclo da cana-de-açúcar e da intensa utilização de mão de obra escrava africana, o que deixou marcas profundas em sua cultura e sociedade. A luta contra a seca é um tema histórico recorrente.',
+                    politics: 'A política nordestina é marcada pela busca por desenvolvimento regional, superação da seca (com projetos como a Transposição do Rio São Francisco) e combate às desigualdades sociais. Há um crescimento económico e político notável nas últimas décadas.',
+                    economy: 'O turismo é um dos pilares da economia nordestina, impulsionado pelas belas praias. A agricultura (cana-de-açúcar, frutas tropicais, cacau) e a pecuária são importantes. A região também tem crescido na produção de petróleo e gás, e na indústria.',
+                    culture: 'A cultura nordestina é uma das mais ricas do Brasil. Destacam-se ritmos musicais como forró, frevo e axé, festas populares como o São João e o Carnaval, e uma culinária saborosa (acarajé, moqueca, baião de dois). O artesanato é muito valorizado.',
+                    climate: 'O clima varia do Tropical Húmido no litoral (com chuvas abundantes) ao Semiárido no interior (com longos períodos de seca e altas temperaturas), e Tropical em parte do Maranhão e Piauí.',
+                    development: 'Historicamente, o Nordeste enfrentou altos índices de desigualdade social e pobreza. No entanto, programas sociais e investimentos em infraestrutura têm contribuído para uma melhora significativa no IDH e nas condições de vida da população nos últimos anos.',
+                },
+                quiz: [
+                    {
+                        question: 'Qual é a capital da Bahia?',
+                        options: ['Recife', 'Fortaleza', 'Salvador', 'Natal'],
+                        answer: 'Salvador',
+                    },
+                    {
+                        question: 'Qual festa popular é muito celebrada no Nordeste?',
+                        options: ['Oktoberfest', 'Carnaval', 'Festa Junina', 'Parintins'],
+                        answer: 'Festa Junina',
+                    },
+                    {
+                        question: 'Qual bioma é predominante no interior do Nordeste, caracterizado pela vegetação adaptada à seca?',
+                        options: ['Floresta Amazónica', 'Cerrado', 'Caatinga', 'Mata Atlântica'],
+                        answer: 'Caatinga',
+                    },
+                    {
+                        question: 'Qual produto agrícola foi historicamente importante para a economia nordestina durante a colonização?',
+                        options: ['Café', 'Cana-de-açúcar', 'Soja', 'Trigo'],
+                        answer: 'Cana-de-açúcar',
+                    },
+                    {
+                        question: 'Qual estado nordestino é famoso pelo frevo?',
+                        options: ['Bahia', 'Ceará', 'Pernambuco', 'Maranhão'],
+                        answer: 'Pernambuco',
+                    },
+                    {
+                        question: 'Qual projeto hídrico visa combater a seca no Nordeste?',
+                        options: ['Usina de Itaipu', 'Transposição do Rio São Francisco', 'Barragem de Belo Monte', 'Projeto Salitre'],
+                        answer: 'Transposição do Rio São Francisco',
+                    },
+                    {
+                        question: 'Qual a capital do estado de Pernambuco?',
+                        options: ['Salvador', 'Fortaleza', 'Recife', 'Maceió'],
+                        answer: 'Recife',
+                    },
+                    {
+                        question: 'Qual prato típico nordestino é feito com feijão, arroz, carne-seca e queijo coalho?',
+                        options: ['Acarajé', 'Moqueca', 'Baião de Dois', 'Vatapá'],
+                        answer: 'Baião de Dois',
+                    },
+                    {
+                        question: 'Qual é o principal setor económico do Nordeste, impulsionado pelas suas belezas naturais?',
+                        options: ['Indústria automobilística', 'Agricultura de grãos', 'Turismo', 'Mineração'],
+                        answer: 'Turismo',
+                    },
+                    {
+                        question: 'Qual estado nordestino é conhecido pela Chapada Diamantina?',
+                        options: ['Piauí', 'Ceará', 'Bahia', 'Sergipe'],
+                        answer: 'Bahia',
+                    },
+                ],
+            },
+            {
+                id: 'sudeste',
+                name: 'Região Sudeste',
+                description: 'A região mais populosa e industrializada do Brasil, com grandes centros urbanos e económicos.',
+                states: ['Espírito Santo', 'Minas Gerais', 'Rio de Janeiro', 'São Paulo'],
+                image: 'https://placehold.co/600x400/FF6347/000000?text=Região+Sudeste', // Imagem de placeholder
+                mapImage: 'https://placehold.co/800x600/FF6347/000000?text=Mapa+Sudeste',
+                galleryImages: [
+                    'https://placehold.co/600x400/FF6347/000000?text=Sudeste+1',
+                    'https://placehold.co/600x400/FF6347/000000?text=Sudeste+2',
+                    'https://placehold.co/600x400/FF6347/000000?text=Sudeste+3',
+                ],
+                details: {
+                    overview: 'O Sudeste é o coração económico do Brasil, com São Paulo e Rio de Janeiro como metrópoles globais. Possui uma infraestrutura desenvolvida, com grande concentração industrial e de serviços. A cultura é multifacetada, influenciada por diversas migrações. O clima varia de tropical a subtropical, e a região abriga importantes biomas como a Mata Atlântica.',
+                    history: 'A região foi fundamental nos ciclos do ouro e do café, que impulsionaram o seu desenvolvimento e a migração de diversas etnias. No século XX, tornou-se o principal polo de industrialização do país, atraindo milhões de pessoas e moldando a sua identidade urbana.',
+                    politics: 'O Sudeste é o centro do poder político e económico do Brasil, com grande influência nas decisões nacionais. Os desafios incluem a gestão de grandes metrópoles, a segurança pública e a sustentabilidade ambiental em áreas densamente povoadas.',
+                    economy: 'A economia do Sudeste é a mais desenvolvida e diversificada do Brasil, com forte presença nos setores de indústria (automobilística, química, metalúrgica), serviços (finanças, tecnologia) e comércio. A agricultura (cana-de-açúcar, café, frutas) e a pecuária também são relevantes.',
+                    culture: 'A cultura sudeste é um mosaico de influências, resultado das migrações internas e externas. É o berço do samba e do carnaval carioca, do teatro e da música popular brasileira. A culinária é variada, com destaque para a feijoada, pão de queijo e moqueca capixaba.',
+                    climate: 'Predominam os climas Tropical de Altitude (em áreas elevadas de São Paulo, Rio de Janeiro e Minas Gerais) e Tropical (no litoral e interior). O Espírito Santo possui clima Tropical Litorâneo.',
+                    development: 'Com o maior IDH do país, o Sudeste apresenta altos índices de desenvolvimento humano, educação e infraestrutura. No entanto, enfrenta desafios como a desigualdade social, a violência urbana e os problemas de mobilidade nas grandes cidades.',
+                },
+                quiz: [
+                    {
+                        question: 'Qual é a capital de Minas Gerais?',
+                        options: ['São Paulo', 'Rio de Janeiro', 'Belo Horizonte', 'Vitória'],
+                        answer: 'Belo Horizonte',
+                    },
+                    {
+                        question: 'Qual é o principal polo industrial do Sudeste?',
+                        options: ['Rio de Janeiro', 'São Paulo', 'Belo Horizonte', 'Vitória'],
+                        answer: 'São Paulo',
+                    },
+                    {
+                        question: 'Qual é o bioma predominante no litoral do Sudeste?',
+                        options: ['Cerrado', 'Caatinga', 'Pampa', 'Mata Atlântica'],
+                        answer: 'Mata Atlântica',
+                    },
+                    {
+                        question: 'Qual cidade do Sudeste é famosa pelo Cristo Redentor e Pão de Açúcar?',
+                        options: ['São Paulo', 'Belo Horizonte', 'Rio de Janeiro', 'Vitória'],
+                        answer: 'Rio de Janeiro',
+                    },
+                    {
+                        question: 'Qual foi um importante ciclo económico que impulsionou o desenvolvimento de Minas Gerais?',
+                        options: ['Ciclo da Borracha', 'Ciclo do Ouro', 'Ciclo do Cacau', 'Ciclo do Algodão'],
+                        answer: 'Ciclo do Ouro',
+                    },
+                    {
+                        question: 'Qual é a capital do estado do Espírito Santo?',
+                        options: ['Rio de Janeiro', 'Belo Horizonte', 'Vitória', 'São Paulo'],
+                        answer: 'Vitória',
+                    },
+                    {
+                        question: 'Qual prato típico de Minas Gerais é feito com queijo e polvilho?',
+                        options: ['Acarajé', 'Pão de Queijo', 'Moqueca Capixaba', 'Feijoada'],
+                        answer: 'Pão de Queijo',
+                    },
+                    {
+                        question: 'Qual é o clima predominante nas áreas mais elevadas do Sudeste?',
+                        options: ['Equatorial', 'Semiárido', 'Tropical de Altitude', 'Subtropical'],
+                        answer: 'Tropical de Altitude',
+                    },
+                    {
+                        question: 'Qual é o maior desafio social enfrentado pelas grandes cidades do Sudeste?',
+                        options: ['Seca', 'Desigualdade social e violência urbana', 'Desmatamento', 'Terremotos'],
+                        answer: 'Desigualdade social e violência urbana',
+                    },
+                    {
+                        question: 'Qual estado do Sudeste é o maior produtor de café do Brasil?',
+                        options: ['Rio de Janeiro', 'Espírito Santo', 'São Paulo', 'Minas Gerais'],
+                        answer: 'Minas Gerais',
+                    },
+                ],
+            },
+            {
+                id: 'sul',
+                name: 'Região Sul',
+                description: 'Conhecida por seu clima subtropical, forte influência europeia e paisagens serranas.',
+                states: ['Paraná', 'Rio Grande do Sul', 'Santa Catarina'],
+                image: 'https://placehold.co/600x400/90EE90/000000?text=Região+Sul', // Imagem de placeholder
+                mapImage: 'https://placehold.co/800x600/90EE90/000000?text=Mapa+Sul',
+                galleryImages: [
+                    'https://placehold.co/600x400/90EE90/000000?text=Sul+1',
+                    'https://placehold.co/600x400/90EE90/000000?text=Sul+2',
+                    'https://placehold.co/600x400/90EE90/000000?text=Sul+3',
+                ],
+                details: {
+                    overview: 'A Região Sul apresenta um clima subtropical, com estações bem definidas e ocorrência de neve em algumas áreas. A colonização europeia deixou marcas fortes na arquitetura, culinária e costumes. A economia é diversificada, com destaque para a agricultura (soja, trigo), pecuária, indústria e turismo. Cidades como Curitiba, Porto Alegre e Florianópolis são importantes centros.',
+                    history: 'A colonização europeia (alemães, italianos, poloneses, ucranianos) a partir do século XIX marcou profundamente a história do Sul, influenciando sua cultura, arquitetura e economia. A Revolução Farroupilha no Rio Grande do Sul é um marco histórico importante.',
+                    politics: 'A região possui uma forte identidade regional e uma participação política ativa. As pautas políticas frequentemente abordam questões relacionadas à agricultura, indústria e infraestrutura, buscando o desenvolvimento equilibrado dos estados.',
+                    economy: 'A economia sulista é diversificada, com forte presença da agropecuária (soja, milho, trigo, arroz, rebanhos bovinos e suínos). A indústria (automotiva, calçadista, moveleira, alimentícia) e o turismo (serras gaúchas e catarinenses, praias) também são setores cruciais.',
+                    culture: 'A cultura do Sul é rica em tradições europeias e gaúchas. O churrasco, o chimarrão e as danças folclóricas (como o fandango) são símbolos. Festas como a Oktoberfest e a Festa da Uva celebram as origens dos colonizadores. A culinária é variada, com massas, vinhos e embutidos.',
+                    climate: 'O clima predominante é o Subtropical Húmido, caracterizado por estações bem definidas, verões quentes e invernos frios, com ocorrência de geadas e, ocasionalmente, neve em áreas de maior altitude.',
+                    development: 'O Sul apresenta um dos maiores IDHs do Brasil, com bons indicadores de educação, saúde e renda. Possui uma infraestrutura bem desenvolvida e cidades com alta qualidade de vida, sendo uma região de destaque no cenário nacional.',
+                },
+                quiz: [
+                    {
+                        question: 'Qual é o clima predominante na Região Sul?',
+                        options: ['Tropical', 'Equatorial', 'Semiárido', 'Subtropical'],
+                        answer: 'Subtropical',
+                    },
+                    {
+                        question: 'Qual bebida é tradicionalmente consumida no Sul?',
+                        options: ['Café', 'Chimarrão', 'Tereré', 'Guaraná'],
+                        answer: 'Chimarrão',
+                    },
+                    {
+                        question: 'Qual foi um importante movimento histórico que ocorreu no Rio Grande do Sul?',
+                        options: ['Inconfidência Mineira', 'Guerra dos Farrapos', 'Revolta da Vacina', 'Revolução Constitucionalista'],
+                        answer: 'Guerra dos Farrapos',
+                    },
+                    {
+                        question: 'Qual cidade do Sul é famosa pela Oktoberfest?',
+                        options: ['Porto Alegre', 'Curitiba', 'Florianópolis', 'Blumenau'],
+                        answer: 'Blumenau',
+                    },
+                    {
+                        question: 'Qual é o principal bioma da Região Sul?',
+                        options: ['Cerrado', 'Caatinga', 'Pampa', 'Pantanal'],
+                        answer: 'Pampa',
+                    },
+                    {
+                        question: 'Qual estado do Sul é conhecido pelas suas serras e vinícolas?',
+                        options: ['Paraná', 'Santa Catarina', 'Rio Grande do Sul', 'São Paulo'],
+                        answer: 'Rio Grande do Sul',
+                    },
+                    {
+                        question: 'Qual a capital do estado do Paraná?',
+                        options: ['Porto Alegre', 'Florianópolis', 'Curitiba', 'Joinville'],
+                        answer: 'Curitiba',
+                    },
+                    {
+                        question: 'Qual é um dos principais produtos agrícolas cultivados na Região Sul?',
+                        options: ['Cacau', 'Cana-de-açúcar', 'Soja', 'Café'],
+                        answer: 'Soja',
+                    },
+                    {
+                        question: 'Qual a influência cultural mais marcante na Região Sul?',
+                        options: ['Africana', 'Indígena', 'Asiática', 'Europeia'],
+                        answer: 'Europeia',
+                    },
+                    {
+                        question: 'Em qual estado do Sul está localizada a Ilha de Santa Catarina?',
+                        options: ['Paraná', 'Rio Grande do Sul', 'Santa Catarina', 'São Paulo'],
+                        answer: 'Santa Catarina',
+                    },
+                ],
+            },
+            {
+                id: 'centro-oeste',
+                name: 'Região Centro-Oeste',
+                description: 'O coração do Brasil, com o Pantanal, o Cerrado e a capital federal, Brasília.',
+                states: ['Goiás', 'Mato Grosso', 'Mato Grosso do Sul', 'Distrito Federal'],
+                image: 'https://placehold.co/600x400/DA70D6/000000?text=Região+Centro-Oeste', // Imagem de placeholder
+                mapImage: 'https://placehold.co/800x600/DA70D6/000000?text=Mapa+Centro-Oeste',
+                galleryImages: [
+                    'https://placehold.co/600x400/DA70D6/000000?text=Centro-Oeste+1',
+                    'https://placehold.co/600x400/DA70D6/000000?text=Centro-Oeste+2',
+                    'https://placehold.co/600x400/DA70D6/000000?text=Centro-Oeste+3',
+                ],
+                details: {
+                    overview: 'O Centro-Oeste é dominado pelo bioma Cerrado e abriga o Pantanal, uma das maiores áreas húmidas do mundo. É a região da capital federal, Brasília. A economia é fortemente ligada à agropecuária, com grandes produções de grãos e rebanhos. Possui também um importante potencial turístico, especialmente no ecoturismo.',
+                    history: 'A ocupação do Centro-Oeste foi impulsionada pela "Marcha para o Oeste" no século XX, visando a integração territorial e o desenvolvimento agrícola. A construção de Brasília na década de 1950 foi um marco que transformou a região em centro político do país.',
+                    politics: 'A política regional é influenciada pela forte presença do agronegócio e pelas questões ambientais relacionadas ao Cerrado e ao Pantanal. Brasília, como capital federal, é o epicentro das decisões políticas nacionais.',
+                    economy: 'A economia do Centro-Oeste é a mais agropecuária do Brasil, com destaque para a produção de grãos (soja, milho) e a criação de gado. O setor de serviços é forte em Brasília. O ecoturismo no Pantanal e na Chapada dos Veadeiros tem crescido.',
+                    culture: 'A cultura centro-oestina é marcada pela influência da cultura caipira e sertaneja, com festas de peão e rodeios. A culinária inclui pratos como galinhada com pequi, arroz com guariroba e peixes do Pantanal. O tereré é uma bebida típica.',
+                    climate: 'O clima predominante é o Tropical Semi-Húmido (no Cerrado), com verões chuvosos e invernos secos. No Pantanal, o clima é Tropical, com estações bem definidas de cheia e seca.',
+                    development: 'A região tem experimentado um rápido crescimento populacional e económico, impulsionado pelo agronegócio. Embora apresente um IDH em ascensão, ainda há desafios em termos de infraestrutura e acesso a serviços em áreas rurais e em cidades menores.',
+                },
+                quiz: [
+                    {
+                        question: 'Qual bioma é predominante no Centro-Oeste?',
+                        options: ['Floresta Amazónica', 'Mata Atlântica', 'Cerrado', 'Caatinga'],
+                        answer: 'Cerrado',
+                    },
+                    {
+                        question: 'Qual a capital do Brasil, localizada no Centro-Oeste?',
+                        options: ['Goiânia', 'Cuiabá', 'Campo Grande', 'Brasília'],
+                        answer: 'Brasília',
+                    },
+                    {
+                        question: 'Qual é a maior área húmida do mundo, localizada no Centro-Oeste?',
+                        options: ['Amazónia', 'Pantanal', 'Caatinga', 'Cerrado'],
+                        answer: 'Pantanal',
+                    },
+                    {
+                        question: 'Qual foi o principal objetivo da "Marcha para o Oeste" no século XX?',
+                        options: ['Exploração de ouro', 'Industrialização', 'Integração territorial e desenvolvimento agrícola', 'Criação de reservas indígenas'],
+                        answer: 'Integração territorial e desenvolvimento agrícola',
+                    },
+                    {
+                        question: 'Qual é o principal setor económico da Região Centro-Oeste?',
+                        options: ['Indústria de alta tecnologia', 'Turismo de praia', 'Agropecuária', 'Pesca'],
+                        answer: 'Agropecuária',
+                    },
+                    {
+                        question: 'Qual a capital do estado de Mato Grosso?',
+                        options: ['Campo Grande', 'Goiânia', 'Cuiabá', 'Brasília'],
+                        answer: 'Cuiabá',
+                    },
+                    {
+                        question: 'Qual a bebida típica da cultura caipira e sertaneja, comum no Centro-Oeste?',
+                        options: ['Chimarrão', 'Café', 'Tereré', 'Suco de açaí'],
+                        answer: 'Tereré',
+                    },
+                    {
+                        question: 'O clima predominante no Cerrado é caracterizado por:',
+                        options: ['Chuvas constantes o ano todo', 'Invernos rigorosos com neve', 'Verões chuvosos e invernos secos', 'Altas temperaturas e seca extrema'],
+                        answer: 'Verões chuvosos e invernos secos',
+                    },
+                    {
+                        question: 'Qual o nome da culinária que utiliza o pequi, fruta típica do Cerrado?',
+                        options: ['Culinária Baiana', 'Culinária Gaúcha', 'Culinária Mineira', 'Culinária Goiana'],
+                        answer: 'Culinária Goiana',
+                    },
+                    {
+                        question: 'Qual a principal pauta política relacionada ao Pantanal?',
+                        options: ['Desenvolvimento industrial', 'Proteção ambiental e sustentabilidade', 'Expansão urbana', 'Criação de novas estradas'],
+                        answer: 'Proteção ambiental e sustentabilidade',
+                    },
+                ],
+            },
+        ];
+
+        // Variáveis de estado globais
+        let currentPage = 'home';
+        let selectedRegion = null;
+        let activeTab = 'overview';
+        let currentQuizData = null;
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+        let feedback = '';
+
+        const appContent = document.getElementById('app-content');
+        const homeBtn = document.getElementById('home-btn');
+        const regionsBtn = document.getElementById('regions-btn');
+        const mapsBtn = document.getElementById('maps-btn');
+        const galleryBtn = document.getElementById('gallery-btn');
+        const gamesBtn = document.getElementById('games-btn');
+
+        // Função para atualizar a classe 'active' dos botões de navegação
+        function updateNavButtons() {
+            const buttons = [homeBtn, regionsBtn, mapsBtn, galleryBtn, gamesBtn];
+            buttons.forEach(btn => {
+                if (btn.id.includes(currentPage)) {
+                    btn.classList.add('bg-blue-700', 'text-white', 'shadow-inner');
+                    btn.classList.remove('text-blue-100', 'hover:bg-blue-700', 'hover:text-white');
+                } else {
+                    btn.classList.remove('bg-blue-700', 'text-white', 'shadow-inner');
+                    btn.classList.add('text-blue-100', 'hover:bg-blue-700', 'hover:text-white');
+                }
+            });
+        }
+
+        // Função para renderizar a seção inicial
+        function renderHomeSection() {
+            appContent.innerHTML = `
+                <div class="text-center p-4">
+                    <h1 class="text-5xl font-extrabold text-blue-800 mb-6">Bem-vindo ao App das Regiões do Brasil!</h1>
+                    <p class="text-xl text-gray-700 mb-8">
+                        Explore a diversidade geográfica, cultural e económica do nosso país.
+                    </p>
+<center><video width="640" height="360" controls>
+  <source src="https://web2.nekoweb.org/geo/Brasil%20%C3%A2%C2%80%C2%90%20Feito%20com%20o%20Clipchamp.mp4">
+  Seu navegador não suporta vídeos HTML5.
+</video></center>
+                    <p class="text-lg text-gray-600">
+                        Use o menu de navegação acima para começar sua jornada!
+                    </p>
+                </div>
+            `;
+        }
+
+        // Função para renderizar a seção de detalhes da região
+        function renderRegionDetail() {
+            if (!selectedRegion) return;
+
+            const detailContent = `
+                <div class="p-6 bg-white rounded-lg shadow-lg max-w-4xl mx-auto my-8">
+                    <button id="back-to-regions-btn" class="mb-4 px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition duration-300">
+                        &larr; Voltar para as Regiões
+                    </button>
+                    <h2 class="text-4xl font-bold text-gray-800 mb-4">${selectedRegion.name}</h2>
+                    <img
+                        src="${selectedRegion.image}"
+                        alt="Imagem da ${selectedRegion.name}"
+                        class="w-full h-64 object-cover rounded-lg mb-6 shadow-md"
+                        onerror="this.onerror=null;this.src='https://placehold.co/600x400/CCCCCC/000000?text=Imagem+Não+Disponível';"
+                    />
+
+                    <!-- Abas de Informação -->
+                    <div class="mb-6">
+                        <div class="flex border-b border-gray-200" id="detail-tabs">
+                            ${Object.keys(selectedRegion.details).map(key => `
+                                <button
+                                    data-tab="${key}"
+                                    class="py-2 px-4 text-lg font-medium ${
+                                        activeTab === key
+                                            ? 'border-b-2 border-blue-600 text-blue-600'
+                                            : 'text-gray-600 hover:text-blue-600'
+                                    } transition duration-300"
+                                >
+                                    ${key === 'overview' ? 'Visão Geral' : ''}
+                                    ${key === 'history' ? 'História' : ''}
+                                    ${key === 'politics' ? 'Política' : ''}
+                                    ${key === 'economy' ? 'Economia' : ''}
+                                    ${key === 'culture' ? 'Cultura' : ''}
+                                    ${key === 'climate' ? 'Clima' : ''}
+                                    ${key === 'development' ? 'Desenvolvimento' : ''}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div class="mt-4" id="detail-tab-content">
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <p class="text-gray-700 text-lg leading-relaxed">${selectedRegion.details[activeTab]}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="text-2xl font-semibold text-gray-700 mb-2">Estados:</h3>
+                    <ul class="list-disc list-inside text-gray-600 text-lg mb-4">
+                        ${selectedRegion.states.map(state => `<li>${state}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+            appContent.innerHTML = detailContent;
+
+            document.getElementById('back-to-regions-btn').addEventListener('click', () => {
+                selectedRegion = null;
+                activeTab = 'overview'; // Reset tab when going back
+                currentPage = 'regions';
+                renderContent();
+            });
+
+            document.getElementById('detail-tabs').querySelectorAll('button').forEach(button => {
+                button.addEventListener('click', (event) => {
+                    activeTab = event.target.dataset.tab;
+                    renderRegionDetail(); // Re-render to update active tab and content
+                });
+            });
+        }
+
+        // Função para renderizar a seção de regiões
+        function renderRegionsSection() {
+            appContent.innerHTML = `
+                <div class="p-8">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-8 text-center">Regiões do Brasil</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        ${regionsData.map(region => `
+                            <div
+                                class="bg-white rounded-lg shadow-lg overflow-hidden cursor-pointer transform hover:scale-105 transition duration-300 region-card"
+                                data-region-id="${region.id}"
+                            >
+                                <img
+                                    src="${region.image}"
+                                    alt="Imagem da ${region.name}"
+                                    class="w-full h-48 object-cover"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/600x300/CCCCCC/000000?text=Imagem+Não+Disponível';"
+                                />
+                                <div class="p-6">
+                                    <h3 class="text-2xl font-semibold text-gray-800 mb-2">${region.name}</h3>
+                                    <p class="text-gray-600">${region.description}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            document.querySelectorAll('.region-card').forEach(card => {
+                card.addEventListener('click', (event) => {
+                    const regionId = event.currentTarget.dataset.regionId;
+                    selectedRegion = regionsData.find(r => r.id === regionId);
+                    renderRegionDetail();
+                });
+            });
+        }
+
+        // Função para renderizar a seção de mapas
+        function renderMapsSection() {
+            appContent.innerHTML = `
+                <div class="p-8 text-center">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-8">Mapas Interativos</h2>
+                    <p class="text-xl text-gray-700 mb-8">
+                        Explore os mapas das regiões do Brasil.
+                    </p>
+
+                    <!-- Mapa do Brasil via Google Maps Embed -->
+                    <div class="mb-12">
+                        <h3 class="text-3xl font-semibold text-gray-700 mb-4">Mapa Geral do Brasil</h3>
+                        <div class="relative w-full" style="padding-bottom: 56.25%;">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31793858.943103958!2d-73.23454628976562!3d-13.406983254408262!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9c59c7ebcc28cf%3A0x295a1506f2293e63!2sBrasil!5e0!3m2!1spt-BR!2sbr!4v1749059346065!5m2!1spt-BR!2sbr" width="100%" height="800" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        </div>
+                        <p class="text-gray-600 mt-2">Um mapa interativo do Brasil fornecido pelo Google Maps.</p>
+                    </div>
+
+                    <!-- Mapas das Regiões Individuais -->
+                    <h3 class="text-3xl font-semibold text-gray-700 mb-6">Mapas por Região</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        ${regionsData.map(region => `
+                            <div class="bg-white rounded-lg shadow-lg overflow-hidden p-4">
+                                <h4 class="text-2xl font-semibold text-gray-800 mb-4">${region.name}</h4>
+                                <img
+                                    src="${region.mapImage}"
+                                    alt="Mapa da ${region.name}"
+                                    class="w-full h-64 object-contain rounded-lg shadow-md"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/600x400/CCCCCC/000000?text=Mapa+Não+Disponível';"
+                                />
+                                <p class="text-gray-600 mt-2">Mapa da ${region.name}.</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Função para renderizar a seção de galeria
+        function renderGallerySection() {
+            appContent.innerHTML = `
+                <div class="p-8 text-center">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-8">Galeria de Imagens</h2>
+                    <p class="text-xl text-gray-700 mb-8">
+                        Uma coleção de imagens que mostram a beleza e a diversidade de cada região do Brasil.
+                    </p>
+
+                    ${regionsData.map(region => `
+                        <div class="mb-12">
+                            <h3 class="text-3xl font-semibold text-gray-700 mb-6">${region.name}</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                ${region.galleryImages.map((imgSrc, index) => `
+                                    <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+                                        <img
+                                            src="${imgSrc}"
+                                            alt="Imagem de ${region.name} ${index + 1}"
+                                            class="w-full h-64 object-cover rounded-t-lg"
+                                            onerror="this.onerror=null;this.src='https://placehold.co/600x400/CCCCCC/000000?text=Imagem+Não+Disponível';"
+                                        />
+                                        <p class="p-4 text-gray-600 text-sm">Uma bela paisagem da ${region.name}.</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // Função para renderizar o quiz
+        function renderQuizGame() {
+            if (!currentQuizData) {
+                appContent.innerHTML = `
+                    <div class="text-center p-8">
+                        <h2 class="text-4xl font-bold text-gray-800 mb-8">Nenhum quiz disponível para esta região.</h2>
+                        <button id="back-to-games-btn" class="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 transition duration-300">
+                            Voltar aos Jogos
+                        </button>
+                    </div>
+                `;
+                document.getElementById('back-to-games-btn').addEventListener('click', () => {
+                    currentQuizData = null;
+                    currentPage = 'games';
+                    renderContent();
+                });
+                return;
+            }
+
+            const currentQuestion = currentQuizData[currentQuestionIndex];
+
+            appContent.innerHTML = `
+                <div class="p-6 bg-white rounded-lg shadow-lg max-w-2xl mx-auto my-8">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Quiz da Região</h3>
+                    <p class="text-lg text-gray-700 mb-6">
+                        Questão ${currentQuestionIndex + 1} de ${currentQuizData.length}
+                    </p>
+                    <p class="text-xl font-semibold text-gray-900 mb-6">${currentQuestion.question}</p>
+                    <div class="grid grid-cols-1 gap-4 mb-6" id="quiz-options">
+                        ${currentQuestion.options.map((option, index) => `
+                            <button
+                                data-option="${option}"
+                                class="w-full py-3 px-4 rounded-md text-lg text-left transition duration-300 border-2
+                                    ${selectedOption === option
+                                        ? (option === currentQuestion.answer ? 'bg-green-200 border-green-500' : 'bg-red-200 border-red-500')
+                                        : 'bg-gray-100 hover:bg-gray-200 border-gray-300'
+                                    }
+                                    ${selectedOption !== null ? 'opacity-50 cursor-not-allowed' : ''}"
+                                ${selectedOption !== null ? 'disabled' : ''}
+                            >
+                                ${option}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <p id="quiz-feedback" class="text-lg font-medium mb-4 ${selectedOption === currentQuestion.answer ? 'text-green-600' : 'text-red-600'}">
+                        ${feedback}
+                    </p>
+                    <button id="next-question-btn" class="w-full px-6 py-3 bg-blue-600 text-white rounded-md text-xl hover:bg-blue-700 transition duration-300 ${selectedOption === null ? 'opacity-50 cursor-not-allowed' : ''}"
+                        ${selectedOption === null ? 'disabled' : ''}>
+                        Próxima Questão
+                    </button>
+                </div>
+            `;
+
+            if (showResults) {
+                appContent.innerHTML = `
+                    <div class="p-6 bg-white rounded-lg shadow-lg max-w-2xl mx-auto my-8 text-center">
+                        <h3 class="text-3xl font-bold text-blue-700 mb-4">Quiz Concluído!</h3>
+                        <p class="text-2xl text-gray-800 mb-6">Sua pontuação: ${score} de ${currentQuizData.length}</p>
+                        <button id="restart-quiz-btn" class="px-6 py-3 bg-green-600 text-white rounded-md text-xl hover:bg-green-700 transition duration-300">
+                            Jogar Novamente
+                        </button>
+                    </div>
+                `;
+                document.getElementById('restart-quiz-btn').addEventListener('click', handleRestartQuiz);
+                return;
+            }
+
+            document.getElementById('quiz-options').querySelectorAll('button').forEach(button => {
+                button.addEventListener('click', (event) => {
+                    if (selectedOption === null) { // Only allow selection if not already selected
+                        selectedOption = event.target.dataset.option;
+                        if (selectedOption === currentQuestion.answer) {
+                            score++;
+                            feedback = 'Correto!';
+                        } else {
+                            feedback = `Incorreto. A resposta correta é: ${currentQuestion.answer}`;
+                        }
+                        renderQuizGame(); // Re-render to show feedback and disable options
+                    }
+                });
+            });
+
+            document.getElementById('next-question-btn').addEventListener('click', handleNextQuestion);
+        }
+
+        // Funções de manipulação de quiz
+        function handleNextQuestion() {
+            if (currentQuestionIndex < currentQuizData.length - 1) {
+                currentQuestionIndex++;
+                selectedOption = null;
+                feedback = '';
+                renderQuizGame();
+            } else {
+                showResults = true;
+                renderQuizGame();
+            }
+        }
+
+        function handleRestartQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            showResults = false;
+            selectedOption = null;
+            feedback = '';
+            renderQuizGame();
+        }
+
+        // Função para renderizar a seção de jogos
+        function renderGamesSection() {
+            if (currentQuizData) { // If a quiz is active, render it
+                renderQuizGame();
+                return;
+            }
+
+            appContent.innerHTML = `
+                <div class="p-8 text-center">
+                    <h2 class="text-4xl font-bold text-gray-800 mb-8">Jogos Educativos</h2>
+                    <p class="text-xl text-gray-700 mb-8">
+                        Escolha uma região para testar seus conhecimentos com um quiz!
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        ${regionsData.map(region => `
+                            <button
+                                class="bg-blue-500 text-white text-2xl font-bold p-8 rounded-lg shadow-lg hover:bg-blue-600 transition duration-300 transform hover:scale-105 select-region-for-game"
+                                data-region-id="${region.id}"
+                            >
+                                Quiz da ${region.name}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            document.querySelectorAll('.select-region-for-game').forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const regionId = event.currentTarget.dataset.regionId;
+                    currentQuizData = regionsData.find(r => r.id === regionId)?.quiz;
+                    currentQuestionIndex = 0;
+                    score = 0;
+                    selectedOption = null;
+                    feedback = '';
+                    showResults = false;
+                    renderQuizGame();
+                });
+            });
+        }
+
+        // Função principal para renderizar o conteúdo com base na página atual
+        function renderContent() {
+            switch (currentPage) {
+                case 'home':
+                    renderHomeSection();
+                    break;
+                case 'regions':
+                    if (selectedRegion) {
+                        renderRegionDetail();
+                    } else {
+                        renderRegionsSection();
+                    }
+                    break;
+                case 'maps':
+                    renderMapsSection();
+                    break;
+                case 'gallery':
+                    renderGallerySection();
+                    break;
+                case 'games':
+                    renderGamesSection();
+                    break;
+                default:
+                    renderHomeSection();
+            }
+            updateNavButtons(); // Atualiza o estado dos botões de navegação
+        }
+
+        // Adiciona event listeners aos botões de navegação
+        homeBtn.addEventListener('click', () => {
+            currentPage = 'home';
+            selectedRegion = null; // Reset selected region
+            currentQuizData = null; // Reset quiz state
+            renderContent();
+        });
+
+        regionsBtn.addEventListener('click', () => {
+            currentPage = 'regions';
+            selectedRegion = null; // Reset selected region
+            currentQuizData = null; // Reset quiz state
+            renderContent();
+        });
+
+        mapsBtn.addEventListener('click', () => {
+            currentPage = 'maps';
+            selectedRegion = null; // Reset selected region
+            currentQuizData = null; // Reset quiz state
+            renderContent();
+        });
+
+        galleryBtn.addEventListener('click', () => {
+            currentPage = 'gallery';
+            selectedRegion = null; // Reset selected region
+            currentQuizData = null; // Reset quiz state
+            renderContent();
+        });
+
+        gamesBtn.addEventListener('click', () => {
+            currentPage = 'games';
+            selectedRegion = null; // Reset selected region
+            currentQuizData = null; // Reset quiz state
+            renderContent();
+        });
+
+        // Renderiza o conteúdo inicial ao carregar a página
+        document.addEventListener('DOMContentLoaded', renderContent);
+    </script>
+</body>
+</html>
